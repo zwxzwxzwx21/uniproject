@@ -1,0 +1,30 @@
+@model IEnumerable<HotelReservation.Models.Hotel>
+@{
+    ViewData["Title"] = "Hotele";
+}
+
+<h1>Hotele</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Name)</th>
+            <th>@Html.DisplayNameFor(m => m.City)</th>
+            <th>@Html.DisplayNameFor(m => m.Address)</th>
+            <th>@Html.DisplayNameFor(m => m.Stars)</th>
+            <th>Pokoje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var hotel in Model)
+        {
+            <tr>
+                <td>@hotel.Name</td>
+                <td>@hotel.City</td>
+                <td>@hotel.Address</td>
+                <td>@(new string('★', hotel.Stars))</td>
+                <td>@hotel.Rooms.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
