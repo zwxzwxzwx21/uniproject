@@ -22,4 +22,18 @@ public class HotelsController : Controller
 
         return View(hotels);
     }
+
+    public async Task<IActionResult> Details(int id)
+    {
+        var hotel = await _context.Hotels
+            .Include(h => h.Rooms)
+            .FirstOrDefaultAsync(h => h.Id == id);
+
+        if (hotel is null)
+        {
+            return NotFound();
+        }
+
+        return View(hotel);
+    }
 }

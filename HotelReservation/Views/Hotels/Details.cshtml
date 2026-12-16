@@ -1,0 +1,33 @@
+@model HotelReservation.Models.Hotel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<p class="text-muted">@Model.Address, @Model.City · @(new string('★', Model.Stars))</p>
+<p>@Model.Description</p>
+
+<h4 class="mt-4">Pokoje</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Numer</th>
+            <th>Typ</th>
+            <th>Liczba osób</th>
+            <th>Cena za noc</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var room in Model.Rooms.OrderBy(r => r.Number))
+        {
+            <tr>
+                <td>@room.Number</td>
+                <td>@Html.DisplayFor(_ => room.Type)</td>
+                <td>@room.Capacity</td>
+                <td>@room.PricePerNight.ToString("N2") zł</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>

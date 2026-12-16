@@ -19,7 +19,7 @@
         @foreach (var hotel in Model)
         {
             <tr>
-                <td>@hotel.Name</td>
+                <td><a asp-action="Details" asp-route-id="@hotel.Id">@hotel.Name</a></td>
                 <td>@hotel.City</td>
                 <td>@hotel.Address</td>
                 <td>@(new string('★', hotel.Stars))</td>
