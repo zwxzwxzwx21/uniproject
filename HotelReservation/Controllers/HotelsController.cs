@@ -13,14 +13,17 @@ public class HotelsController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? city)
     {
-        var hotels = await _context.Hotels
-            .Include(h => h.Rooms)
-            .OrderBy(h => h.Name)
-            .ToListAsync();
+        var query = _context.Hotels.Include(h => h.Rooms).AsQueryable();
 
-        return View(hotels);
+        if (!string.IsNullOrWhiteSpace(city))
+        {
+            query = query.Where(h => h.City.Contains(city.Trim()));
+        }
+
+        ViewData["City"] = city;
+        return View(await query.OrderBy(h => h.Name).ToListAsync());
     }
 
     public async Task<IActionResult> Details(int id)

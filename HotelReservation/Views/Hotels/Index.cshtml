@@ -5,6 +5,21 @@
 
 <h1>Hotele</h1>
 
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="city" value="@ViewData["City"]" class="form-control" placeholder="Miasto" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Szukaj</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Wyczyść</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p>Brak hoteli spełniających kryteria.</p>
+}
+
 <table class="table table-striped">
     <thead>
         <tr>
